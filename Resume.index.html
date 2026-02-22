@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subrata Mondal | Professional Portfolio</title>
+    <style>
+        :root {
+            --cream-gold: #f5e6ca;
+            --deep-blue: #1a2a6c;
+            --off-white: #fdfdfd;
+            --accent-gold: #d4af37;
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Kinetic Name Marquee */
+        .marquee-container {
+            background: var(--deep-blue);
+            color: var(--cream-gold);
+            padding: 20px 0;
+            overflow: hidden;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--accent-gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            animation: moveName 22s linear infinite;
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+        }
+
+        @keyframes moveName {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Language Interface */
+        .lang-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 25px;
+            background: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .lang-btn {
+            background: white;
+            border: 2px solid var(--deep-blue);
+            color: var(--deep-blue);
+            padding: 8px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .lang-btn:hover {
+            background: var(--deep-blue);
+            color: var(--cream-gold);
+            transform: scale(1.1);
+        }
+
+        /* Content Sections with Zooming Glass Effect */
+        .wrapper {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .zoom-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(26, 42, 108, 0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: zoom-in;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .zoom-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(26, 42, 108, 0.12);
+            border-color: var(--accent-gold);
+        }
+
+        .zoom-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 6px; height: 100%;
+            background: var(--deep-blue);
+        }
+
+        .section-title {
+            color: var(--deep-blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            height: 2px;
+            flex-grow: 1;
+            background: var(--cream-gold);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background: var(--cream-gold);
+            color: var(--deep-blue);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin: 5px;
+            border: 1px solid var(--accent-gold);
+        }
+
+        /* Floating Interaction Hub */
+        .hub {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 2000;
+        }
+
+        .hub-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            transition: 0.5s;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .p-btn { background: var(--deep-blue); color: var(--cream-gold); border: 3px solid var(--accent-gold); font-size: 1.8rem; }
+        .w-btn { background: #25d366; color: white; font-size: 1.8rem; }
+        .e-btn { background: #ffffff; color: var(--deep-blue); border: 2px solid var(--deep-blue); font-size: 1.8rem; }
+
+        .hub-icon:hover {
+            transform: scale(1.2) rotate(360deg);
+            box-shadow: 0 20px 45px rgba(212, 175, 55, 0.4);
+        }
+
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+            .marquee-text { font-size: 1.5rem; }
+            .zoom-card { padding: 25px; }
+        }
+
+        #google_translate_element { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="marquee-container">
+        <div class="marquee-text">
+            SUBRATA MONDAL — EXPERT SANDBLASTER & SPRAY PAINTER — INTUMESCENT COATING SPECIALIST — POLAND — QATAR
+        </div>
+    </div>
+
+    <div class="lang-bar">
+        <button class="lang-btn" onclick="translateTo('en')">EN</button>
+        <button class="lang-btn" onclick="translateTo('pl')">PL</button>
+        <button class="lang-btn" onclick="translateTo('de')">DE</button>
+        <button class="lang-btn" onclick="translateTo('nl')">NL</button>
+        <button class="lang-btn" onclick="translateTo('fr')">FR</button>
+        <button class="lang-btn" onclick="translateTo('it')">IT</button>
+        <button class="lang-btn" onclick="translateTo('da')">DK</button>
+    </div>
+
+    <div id="google_translate_element"></div>
+
+    <main class="wrapper">
+        
+        <div class="zoom-card">
+            <h2 class="section-title">Identity & Contact</h2>
+            <div class="grid">
+                <div>
+                    <p><strong>NAME:</strong> SUBRATA MONDAL</p>
+                    <p><strong>PHONE:</strong> +48510820441</p>
+                    <p><strong>EMAIL:</strong> beright454@gmail.com</p>
+                </div>
+                <div>
+                    <p><strong>ADDRESS:</strong> wiatrakowa11</p>
+                    <p><strong>REGION:</strong> 99-400, Lodz, Poland, EU</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="zoom-card">
+            <h2 class="section-title">Professional Summary</h2>
+            <p style="line-height: 1.8; font-size: 1.1rem;">
+                Highly skilled and experienced Sandblaster and Spray Painter with 6 years of expertise in surface preparation, coating application, and equipment operation. Proven ability to deliver high-quality results in industrial settings while adhering to strict safety regulations. Seeking to leverage my skills and experience to contribute to a challenging and rewarding position.
+            </p>
+        </div>
+
+        <div class="grid">
+            <div>
+                <div class="zoom-card">
+                    <h2 class="section-title">Intumescent Paint Expertise</h2>
+                    <ul>
+                        <li>Steel Cleaning with Water for Flawless Painting</li>
+                        <li>Intumescent Paint Ibtikar Fire Protection</li>
+                        <li>Spray intumescent coating for protection of internal structural steel</li>
+                        <li>Thermo Coat Intumescent Coatings etc.</li>
+                        <li>Change and cleaning the filter before starting painting</li>
+                        <li>Mixing the paint for perfect coating consistency</li>
+                    </ul>
+                </div>
+
+                <div class="zoom-card">
+                    <h2 class="section-title">Technical Proficiency</h2>
+                    <span class="tag-pill">Sandblasting</span>
+                    <span class="tag-pill">Spray Painting</span>
+                    <span class="tag-pill">Surface Prep</span>
+                    <span class="tag-pill">Coating Application</span>
+                    <span class="tag-pill">Blast Pot Operation</span>
+                    <span class="tag-pill">Spray Gun Operation</span>
+                    <span class="tag-pill">Quality Control</span>
+                </div>
+            </div>
+
+            <div>
+                <div class="zoom-card">
+                    <h2 class="section-title">Professional Experience</h2>
+                    <div style="margin-bottom: 25px;">
+                        <strong style="color: var(--deep-blue);">Vinci Play, Poland</strong><br>
+                        <em>Painter & Sandblaster | 2021-04-10 – Present</em>
+                        <ul style="font-size: 0.95rem; margin-top: 10px;">
+                            <li>Removed rust, old paint, and contaminants via sandblasting.</li>
+                            <li>Cleaning, sanding, and debris removal for surface prep.</li>
+                            <li>Applied industrial coatings using airless and conventional guns.</li>
+                            <li>Operated blast pots and maintained all equipment.</li>
+                        </ul>
+                    </div>
+                    <div style="border-top: 1px solid #eee; padding-top: 15px;">
+                        <strong style="color: var(--deep-blue);">Rising Star, Doha, Qatar</strong><br>
+                        <em>Sandblaster & Spray Painter | 2017 – 2020</em>
+                        <p style="font-size: 0.85rem; color: #777;">*Verified via Qatar residency card and passport immigration stamps.</p>
+                        <ul style="font-size: 0.95rem;">
+                            <li>Removed paint/rust using specialized spray equipment.</li>
+                            <li>Power washed surfaces for painting preparation.</li>
+                            <li>Repaired dents on metal and dings on walls.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="zoom-card">
+            <h2 class="section-title">Tasks and Duties</h2>
+            <div class="grid">
+                <ul>
+                    <li>Loading and unloading metals and materials.</li>
+                    <li>Preparing surfaces for sandblasting.</li>
+                    <li>Installing sandblasting attachments.</li>
+                    <li>Operating controls on machinery.</li>
+                </ul>
+                <ul>
+                    <li>Inspecting surfaces for smoothness and defects.</li>
+                    <li>Wearing full PPE including blast helmet and body suit.</li>
+                    <li>Maintaining workspace and performing general clean-up.</li>
+                    <li>Grinding materials.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="zoom-card">
+                <h2 class="section-title">General & Safety</h2>
+                <div class="tag-pill">Safety Procedures</div>
+                <div class="tag-pill">Hazard ID</div>
+                <div class="tag-pill">Confined Space Entry</div>
+                <div class="tag-pill">Physical Stamina</div>
+                <div class="tag-pill">Manual Car & Forklift</div>
+                <div class="tag-pill">Wallpaper Installation</div>
+                <div class="tag-pill">Computer Basics</div>
+            </div>
+            <div class="zoom-card">
+                <h2 class="section-title">Education & Languages</h2>
+                <p><strong>Helencha High School</strong> (Certificate not available)</p>
+                <p><strong>Languages:</strong> English, Hindi, Bangla, Arabic, Polish</p>
+            </div>
+        </div>
+
+        <footer style="text-align: center; padding: 60px; opacity: 0.6; font-size: 0.9rem;">
+            I hereby declare that the above-furnished information is true and correct to the best of my knowledge and belief.
+        </footer>
+    </main>
+
+    <div class="hub">
+        <a href="https://sites.google.com/view/potfolieo-subrata-mondal/home" target="_blank" class="hub-icon p-btn" title="View Portfolio">👤</a>
+        <a href="https://wa.me/48510820441" target="_blank" class="hub-icon w-btn" title="WhatsApp Chat">💬</a>
+        <a href="mailto:beright454@gmail.com" class="hub-icon e-btn" title="Send Email">✉️</a>
+    </div>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+        }
+        function translateTo(code) {
+            var select = document.querySelector('select.goog-te-combo');
+            if (select) {
+                select.value = code;
+                select.dispatchEvent(new Event('change'));
+            }
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
